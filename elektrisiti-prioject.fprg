@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="elektrisiti-prioject"/>
+        <attribute name="authors" value="Mayer-Platon"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-11 05:34:46 "/>
+        <attribute name="created" value="TWF5ZXItUGxhdG9uO1BDLTA4OzIwMjYtMTItMTE7IjA1OjE1OjQ3ICI7MjY2NQ=="/>
+        <attribute name="edited" value="TWF5ZXItUGxhdG9uO1BDLTA4OzIwMjYtMTItMTE7IjA1OjM0OjQ2ICI7MTsyNzcz"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="kvartira" type="Integer" array="False" size=""/>
+            <declare name="proshlo" type="Integer" array="False" size=""/>
+            <declare name="idyot" type="Integer" array="False" size=""/>
+            <declare name="rasxod" type="Integer" array="False" size=""/>
+            <declare name="plata" type="Integer" array="False" size=""/>
+            <input variable="kvartira"/>
+            <input variable="proshlo"/>
+            <input variable="idyot"/>
+            <assign variable="rasxod" expression="idyot-proshlo"/>
+            <assign variable="plata" expression="rasxod*600"/>
+            <output expression="&quot;&#1088;&#1072;&#1089;&#1093;&#1086;&#1076;: &quot; &amp; rasxod &amp; &quot;&#1082; &#1086;&#1087;&#1083;&#1072;&#1090;&#1077;: &quot; &amp; plata" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
