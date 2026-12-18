@@ -4,44 +4,54 @@
         <attribute name="name" value="elektrisiti-prioject"/>
         <attribute name="authors" value="Mayer-Platon"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-16 05:48:22 "/>
+        <attribute name="saved" value="2026-12-18 05:46:43 "/>
         <attribute name="created" value="TWF5ZXItUGxhdG9uO1BDLTA4OzIwMjYtMTItMTE7IjA1OjE1OjQ3ICI7MjY2NQ=="/>
-        <attribute name="edited" value="TWF5ZXItUGxhdG9uO1BDLTA4OzIwMjYtMTItMTY7IjA1OjQ4OjIyICI7MjsyNzc4"/>
+        <attribute name="edited" value="TWF5ZXItUGxhdG9uO1BDLTA4OzIwMjYtMTItMTg7IjA1OjQ2OjQzICI7NjsyNzg1"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
             <declare name="flat, prev, curr, usage, bill" type="Integer" array="False" size=""/>
             <output expression="&quot;&#1074;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1085;&#1086;&#1084;&#1077;&#1088; &#1082;&#1074;&#1072;&#1088;&#1090;&#1080;&#1088;&#1099;&quot;" newline="True"/>
+            <declare name="flats, total" type="Integer" array="False" size=""/>
+            <assign variable="flats" expression="0"/>
+            <assign variable="total" expression="0"/>
             <input variable="flat"/>
-            <output expression="&quot;&#1074;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1087;&#1088;&#1086;&#1096;&#1083;&#1086;&#1077;&quot;" newline="True"/>
-            <input variable="prev"/>
-            <output expression="&quot;&#1074;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1090;&#1077;&#1082;&#1091;&#1097;&#1077;&#1077;&quot;" newline="True"/>
-            <input variable="curr"/>
-            <if expression="curr &lt; prev">
-                <then>
-                    <output expression="&quot;&#1086;&#1096;&#1080;&#1073;&#1082;&#1072; &#1087;&#1086;&#1082;&#1072;&#1079;&#1072;&#1085;&#1080;&#1081;&quot;" newline="True"/>
-                </then>
-                <else>
-                    <assign variable="usage" expression="curr-prev"/>
-                    <if expression="usage &lt;= 100">
-                        <then>
-                            <assign variable="bill" expression="usage*600"/>
-                        </then>
-                        <else>
-                            <if expression="usage &lt;= 200">
-                                <then>
-                                    <assign variable="bill" expression="100*600+(usage-100)*900"/>
-                                </then>
-                                <else>
-                                    <assign variable="bill" expression="100*600+(usage-100)*1200"/>
-                                </else>
-                            </if>
-                            <output expression="&quot;&#1088;&#1072;&#1089;&#1093;&#1086;&#1076;: &quot; &amp; usage &amp; &quot; &#1082; &#1086;&#1087;&#1083;&#1072;&#1090;&#1077;: &quot; &amp; bill" newline="True"/>
-                        </else>
-                    </if>
-                </else>
-            </if>
+            <while expression="flat != 0">
+                <output expression="&quot;&#1074;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1087;&#1088;&#1086;&#1096;&#1083;&#1086;&#1077;&quot;" newline="True"/>
+                <input variable="prev"/>
+                <output expression="&quot;&#1074;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1090;&#1077;&#1082;&#1091;&#1097;&#1077;&#1077;&quot;" newline="True"/>
+                <input variable="curr"/>
+                <if expression="curr &lt; prev">
+                    <then>
+                        <output expression="&quot;&#1086;&#1096;&#1080;&#1073;&#1082;&#1072; &#1087;&#1086;&#1082;&#1072;&#1079;&#1072;&#1085;&#1080;&#1081;&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <assign variable="usage" expression="curr - prev"/>
+                        <if expression="usage &lt;= 100">
+                            <then>
+                                <assign variable="bill" expression="usage * 600"/>
+                            </then>
+                            <else>
+                                <if expression="usage &lt;= 200">
+                                    <then>
+                                        <assign variable="bill" expression="100 * 600 + ( usage-100 ) * 900"/>
+                                    </then>
+                                    <else>
+                                        <assign variable="bill" expression="100 * 600 + 100 * 900 + ( usage - 200 ) * 1200"/>
+                                    </else>
+                                </if>
+                                <output expression="&quot;&#1088;&#1072;&#1089;&#1093;&#1086;&#1076;: &quot; &amp; usage &amp; &quot; &#1082; &#1086;&#1087;&#1083;&#1072;&#1090;&#1077;: &quot; &amp; bill" newline="True"/>
+                            </else>
+                        </if>
+                        <assign variable="flats" expression="flats + 1"/>
+                        <assign variable="total" expression="total + bill"/>
+                    </else>
+                </if>
+                <input variable="flat"/>
+            </while>
+            <output expression="&quot;&#1050;&#1074;&#1072;&#1088;&#1090;&#1080;&#1088;: &quot; &amp; flats" newline="True"/>
+            <output expression="&quot;&#1048;&#1090;&#1086;&#1075;&#1086;: &quot; &amp; total" newline="True"/>
         </body>
     </function>
 </flowgorithm>
