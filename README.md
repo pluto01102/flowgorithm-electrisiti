@@ -1,3 +1,5 @@
+<img width="981" height="739" alt="Снимок-2" src="https://github.com/user-attachments/assets/86aac755-34ab-4221-855a-530dbab44e8e" />
+<img width="982" height="738" alt="снимок-1" src="https://github.com/user-attachments/assets/f7312404-d237-457c-aba5-7e9819e96a84" />
 # flowgorithm-electrisiti
 Счёт за свет
 
