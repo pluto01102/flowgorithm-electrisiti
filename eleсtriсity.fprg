@@ -4,9 +4,9 @@
         <attribute name="name" value="elektrisiti-prioject"/>
         <attribute name="authors" value="Mayer-Platon"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-18 05:46:43 "/>
+        <attribute name="saved" value="2026-12-21 05:23:03 "/>
         <attribute name="created" value="TWF5ZXItUGxhdG9uO1BDLTA4OzIwMjYtMTItMTE7IjA1OjE1OjQ3ICI7MjY2NQ=="/>
-        <attribute name="edited" value="TWF5ZXItUGxhdG9uO1BDLTA4OzIwMjYtMTItMTg7IjA1OjQ2OjQzICI7NjsyNzg1"/>
+        <attribute name="edited" value="TWF5ZXItUGxhdG9uO1BDLTA4OzIwMjYtMTItMjE7IjA1OjIzOjAzICI7OTsyNzcz"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -41,11 +41,11 @@
                                         <assign variable="bill" expression="100 * 600 + 100 * 900 + ( usage - 200 ) * 1200"/>
                                     </else>
                                 </if>
-                                <output expression="&quot;&#1088;&#1072;&#1089;&#1093;&#1086;&#1076;: &quot; &amp; usage &amp; &quot; &#1082; &#1086;&#1087;&#1083;&#1072;&#1090;&#1077;: &quot; &amp; bill" newline="True"/>
                             </else>
                         </if>
                         <assign variable="flats" expression="flats + 1"/>
                         <assign variable="total" expression="total + bill"/>
+                        <output expression="&quot;&#1088;&#1072;&#1089;&#1093;&#1086;&#1076;: &quot; &amp; usage &amp; &quot; &#1082; &#1086;&#1087;&#1083;&#1072;&#1090;&#1077;: &quot; &amp; bill" newline="True"/>
                     </else>
                 </if>
                 <input variable="flat"/>
